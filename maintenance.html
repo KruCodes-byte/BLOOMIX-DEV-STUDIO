@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#72bdfa">
+  <meta name="description" content="BLOOMIX DEV STUDIO กำลังปรับปรุงเว็บไซต์ เราจะกลับมาให้บริการอีกครั้งเร็ว ๆ นี้">
+  <title>BLOOMIX DEV STUDIO — กำลังปรับปรุงเว็บไซต์</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --blue: #0873e7;
+      --navy: #103d91;
+      --sky: #78c3ff;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; min-height: 100%; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      color: var(--navy);
+      font-family: "Noto Sans Thai", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse at 51% -8%, #fff 0, #ffffffa8 11%, transparent 28%),
+        radial-gradient(ellipse at 6% 74%, #e8f8ff 0, transparent 28%),
+        linear-gradient(180deg, #6ebaff 0%, #a9dcff 58%, #dff4ff 100%);
+      overflow-x: hidden;
+    }
+    .sky-decor { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+    .cloud {
+      position: absolute;
+      width: 190px;
+      height: 55px;
+      border-radius: 60px;
+      background: linear-gradient(#fff, #e6f4ff);
+      filter: drop-shadow(0 10px 18px #217dc522);
+      opacity: .86;
+    }
+    .cloud::before, .cloud::after {
+      content: "";
+      position: absolute;
+      bottom: 18px;
+      border-radius: 50%;
+      background: inherit;
+    }
+    .cloud::before { left: 25px; width: 70px; height: 70px; }
+    .cloud::after { left: 78px; width: 92px; height: 92px; }
+    .cloud-one { top: 4%; left: 30%; transform: scale(.85); }
+    .cloud-two { right: -40px; bottom: 7%; transform: scale(1.15); }
+    .page {
+      width: min(1440px, 100%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin-inline: auto;
+      padding: clamp(18px, 3vw, 42px);
+      display: flex;
+      flex-direction: column;
+    }
+    .site-header {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: fit-content;
+      color: #0e3b91;
+      font-weight: 850;
+      letter-spacing: -.03em;
+      line-height: 1.05;
+    }
+    .brand-bag {
+      width: 44px;
+      height: 39px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      border-radius: 9px 9px 13px 13px;
+      color: white;
+      font-size: 22px;
+      background: linear-gradient(145deg, #128dff, #0860d4);
+      box-shadow: 0 7px 14px #0864d44a;
+    }
+    .brand-bag::before {
+      content: "";
+      width: 15px;
+      height: 14px;
+      position: absolute;
+      top: -9px;
+      border: 4px solid #0873e7;
+      border-bottom: 0;
+      border-radius: 12px 12px 0 0;
+    }
+    .site-header strong { display: block; font-size: 22px; }
+    .site-header small { display: block; margin-top: 4px; font-size: 10px; font-weight: 650; letter-spacing: .01em; }
+    main {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      align-items: center;
+      padding-block: 10px 18px;
+    }
+    .mascot-wrap {
+      align-self: end;
+      display: flex;
+      justify-content: center;
+      align-items: end;
+      min-width: 0;
+      height: min(75vh, 760px);
+      margin: 0;
+    }
+    .mascot {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      object-fit: contain;
+      border-radius: 28px;
+      filter: drop-shadow(0 18px 25px #185c9e26);
+      mix-blend-mode: multiply;
+    }
+    .notice-card {
+      width: 100%;
+      max-width: 900px;
+      justify-self: center;
+      position: relative;
+      padding: clamp(28px, 4vw, 58px);
+      overflow: hidden;
+      text-align: center;
+      border: 6px solid #d9f0ff;
+      border-radius: 46px;
+      background: linear-gradient(150deg, #fff 2%, #eff7ff 100%);
+      box-shadow: 0 18px 45px #176db329, inset 0 0 0 2px #8bcaff;
+    }
+    .notice-card::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 22px;
+      background: repeating-linear-gradient(135deg, #ffc928 0 24px, #ffc928 24px 36px, #182b4c 36px 56px, #182b4c 56px 68px);
+      box-shadow: 0 5px 12px #0a37742a;
+    }
+    .brand-lockup {
+      display: flex;
+      justify-content: center;
+      margin: 3px 0 12px;
+    }
+    .bloomix-wordmark { display: block; width: 175px; max-height: 122px; object-fit: contain; }
+    .brand-lockup .brand-bag { width: 70px; height: 66px; font-size: 36px; border-radius: 14px 14px 20px 20px; }
+    .brand-lockup .brand-bag::before { width: 24px; height: 22px; top: -15px; border-width: 6px; }
+    .brand-lockup h2 { margin: 0; color: #103b91; font: 850 clamp(29px, 4vw, 50px)/1 Manrope, system-ui, sans-serif; letter-spacing: -.04em; }
+    .brand-lockup p { margin: 6px 0 0; color: #15428e; font: 700 clamp(12px, 1.5vw, 17px)/1.35 Manrope, system-ui, sans-serif; }
+    h1 {
+      margin: 0;
+      color: #0e429b;
+      font-size: clamp(34px, 5.2vw, 64px);
+      font-weight: 900;
+      line-height: 1.22;
+      letter-spacing: -.04em;
+      text-shadow: 0 3px 0 #fff, 0 8px 13px #1166c448;
+    }
+    .apology { margin: 18px 0 5px; font-size: clamp(20px, 2.7vw, 32px); font-weight: 800; line-height: 1.45; }
+    .return-note { margin: 0; font-size: clamp(16px, 2vw, 24px); font-weight: 700; line-height: 1.5; }
+    .smile { display: inline-block; margin-left: 8px; color: var(--blue); font-size: 1.3em; vertical-align: -.12em; }
+    .progress-row { display: flex; align-items: center; gap: 18px; margin-top: 34px; }
+    .progress-track {
+      flex: 1;
+      height: 54px;
+      padding: 5px;
+      overflow: hidden;
+      border: 2px solid #8bcaff;
+      border-radius: 50px;
+      background: #fff;
+      box-shadow: inset 0 2px 6px #1b69a51c, 0 4px 8px #1b69a51c;
+    }
+    .progress-fill {
+      width: 62%;
+      height: 100%;
+      border-radius: inherit;
+      background: repeating-linear-gradient(130deg, #0873e7 0 22px, #168dff 22px 44px, #0873e7 44px 66px);
+      background-size: 120px 100%;
+      box-shadow: inset 0 2px 5px #ffffff40;
+      animation: progress-shift 2.4s linear infinite;
+    }
+    @keyframes progress-shift { to { background-position: 120px 0; } }
+    .progress-label { flex: none; font-size: clamp(14px, 1.7vw, 21px); font-weight: 800; white-space: nowrap; }
+    .work-sign {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 35px;
+      padding: 12px 22px;
+      transform: rotate(-2deg);
+      border: 2px solid #e8a900;
+      border-radius: 10px;
+      color: #123e88;
+      background: repeating-linear-gradient(135deg, #ffca2e 0 18px, #ffca2e 18px 27px, #172945 27px 45px, #172945 45px 54px);
+      box-shadow: 0 6px 0 #16417836;
+    }
+    .work-sign span {
+      display: block;
+      padding: 6px 13px;
+      border-radius: 5px;
+      background: #ffc92e;
+      font-size: clamp(16px, 2vw, 23px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: .04em;
+    }
+    .site-footer { padding-top: 12px; text-align: center; color: #1b5794; font-size: 11px; font-weight: 650; }
+    @media (max-width: 900px) {
+      .page { padding: 22px; }
+      main { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .notice-card { padding: 38px 27px; border-radius: 34px; }
+      .notice-card::before { height: 16px; }
+      .progress-row { gap: 10px; }
+      .progress-track { height: 42px; }
+    }
+    @media (max-width: 680px) {
+      .page { padding: 18px 16px 12px; }
+      .site-header { margin: 0 auto; }
+      .site-header strong { font-size: 19px; }
+      main { display: flex; flex-direction: column; gap: 12px; padding: 25px 0 15px; }
+      .notice-card { padding: 32px 19px 22px; border-width: 4px; border-radius: 27px; }
+      .notice-card::before { height: 13px; }
+      .brand-lockup { margin-bottom: 10px; }
+      .bloomix-wordmark { width: 135px; max-height: 96px; }
+      h1 { font-size: clamp(31px, 8.4vw, 44px); }
+      .apology { margin-top: 11px; font-size: clamp(18px, 5vw, 23px); }
+      .return-note { font-size: clamp(14px, 4vw, 18px); }
+      .progress-row { gap: 9px; margin-top: 19px; }
+      .progress-track { height: 36px; padding: 3px; }
+      .progress-label { font-size: 13px; }
+      .work-sign { margin-top: 22px; padding: 8px 13px; }
+      .work-sign span { font-size: 15px; }
+      .site-footer { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky-decor" aria-hidden="true">
+    <span class="cloud cloud-one"></span>
+    <span class="cloud cloud-two"></span>
+  </div>
+  <div class="page">
+    <main>
+      <section class="notice-card" aria-labelledby="maintenance-title">
+        <div class="brand-lockup">
+          <img class="bloomix-wordmark" src="assets/bloomix-logo.png" alt="BLOOMIX DEV STUDIO — Digital experiences with purpose">
+        </div>
+        <h1 id="maintenance-title">กำลังปรับปรุงเว็บไซต์</h1>
+        <p class="apology">ขออภัยในความไม่สะดวก</p>
+        <p class="return-note">กรุณากลับมาใหม่อีกครั้งในภายหลัง <span class="smile" aria-hidden="true">☺</span></p>
+        <div class="progress-row">
+          <div class="progress-track" role="progressbar" aria-label="สถานะการปรับปรุงเว็บไซต์">
+            <div class="progress-fill"></div>
+          </div>
+          <span class="progress-label">กำลังดำเนินการ...</span>
+        </div>
+        <div class="work-sign" aria-label="อยู่ระหว่างปรับปรุง">
+          <span>UNDER<br>MAINTENANCE</span>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">ขอบคุณที่เป็นส่วนหนึ่งของความสำเร็จ แล้วพบกันอีกครั้งที่ BLOOMIX DEV STUDIO</footer>
+  </div>
+</body>
+</html>
